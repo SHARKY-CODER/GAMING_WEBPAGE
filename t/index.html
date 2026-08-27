@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS CYBERGEAR | Next-Gen Consoles, Laptops & Ultimate Battlestations</title>
+  <meta name="description" content="Ultimate high-performance gaming gear, next-generation consoles, overclocked RTX 4090 gaming laptops, custom battlestations, and pro esports accessories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Canvas for Cyber Grid / Particle Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-content">
+      <span class="pulse-tag">LIVE DROP</span>
+      <p class="ticker-text">⚡ CYBER WEEK PROMO: Use code <strong class="code-highlight">CYBER15</strong> for 15% OFF any Console or Laptop | 🚀 Free Express Worldwide Dispatch on orders over $150 | 🛡️ 3-Year Armor Warranty</p>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" class="neon-svg">
+            <polygon points="20,2 38,12 38,28 20,38 2,28 2,12" class="hex-outer" />
+            <polygon points="20,8 32,15 32,25 20,32 8,25 8,15" class="hex-inner" />
+            <circle cx="20" cy="20" r="4" class="hex-core" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-title">NEXUS</span>
+          <span class="brand-sub">CYBERGEAR</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="main-nav" id="main-nav">
+        <a href="#storefront" class="nav-link active" data-category="all">Gear Store</a>
+        <a href="#storefront" class="nav-link" data-category="consoles">Consoles</a>
+        <a href="#storefront" class="nav-link" data-category="laptops">Gaming Laptops</a>
+        <a href="#setup-builder" class="nav-link highlight-link">3D Setup Builder</a>
+        <a href="#comparison" class="nav-link">Spec Compare</a>
+        <a href="#community" class="nav-link">Battlestations</a>
+      </nav>
+
+      <!-- Search & Controls -->
+      <div class="header-actions">
+        <!-- Live Search Bar -->
+        <div class="search-box">
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search consoles, RTX 4090, setups..." autocomplete="off">
+          <button class="clear-search" id="clear-search" aria-label="Clear search">&times;</button>
+          <div class="search-dropdown" id="search-dropdown"></div>
+        </div>
+
+        <!-- Currency Selector -->
+        <div class="currency-wrapper">
+          <select id="currency-select" class="cyber-select" aria-label="Select Currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="JPY">JPY (¥)</option>
+          </select>
+        </div>
+
+        <!-- Audio SFX Toggle -->
+        <button id="sfx-toggle" class="icon-btn sfx-btn" title="Toggle Futuristic Audio FX" aria-label="Toggle Sound Effects">
+          <svg class="icon sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span class="sfx-status">SFX</span>
+        </button>
+
+        <!-- RGB Accent Switcher -->
+        <div class="theme-picker" title="Switch RGB Aura Color">
+          <button class="theme-dot cyan active" data-color="cyan" aria-label="Cyan Aura"></button>
+          <button class="theme-dot purple" data-color="purple" aria-label="Purple Aura"></button>
+          <button class="theme-dot green" data-color="green" aria-label="Toxic Green Aura"></button>
+          <button class="theme-dot red" data-color="red" aria-label="Crimson Red Aura"></button>
+        </div>
+
+        <!-- Wishlist Toggle -->
+        <button id="wishlist-btn" class="icon-btn" aria-label="Open Wishlist">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+
+        <!-- Cart Drawer Toggle -->
+        <button id="cart-btn" class="icon-btn cart-toggle-btn" aria-label="Open Cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button id="mobile-menu-toggle" class="icon-btn mobile-only" aria-label="Toggle Mobile Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-nav-links">
+      <a href="#storefront" class="mobile-link" data-category="all">All Gear</a>
+      <a href="#storefront" class="mobile-link" data-category="consoles">Next-Gen Consoles</a>
+      <a href="#storefront" class="mobile-link" data-category="laptops">RTX Gaming Laptops</a>
+      <a href="#storefront" class="mobile-link" data-category="setups">Custom Battlestations</a>
+      <a href="#storefront" class="mobile-link" data-category="accessories">Esports Accessories</a>
+      <a href="#setup-builder" class="mobile-link special-link">🎮 3D Setup Configurator</a>
+      <a href="#comparison" class="mobile-link">⚡ Spec Comparison</a>
+      <a href="#community" class="mobile-link">📸 Gamer Battlestation Gallery</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-glow-orb"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="neon-badge">GEN-9 PRO HARDWARE</span>
+          <span class="pill-text">RTX 4090 • 4K 240Hz • ZERO-LATENCY</span>
+        </div>
+        <h1 class="hero-headline">
+          FORGE YOUR ULTIMATE <br>
+          <span class="glitch-text" data-text="BATTLESTATION">BATTLESTATION</span>
+        </h1>
+        <p class="hero-subtext">
+          Engineered for esports champions and power creators. Discover flagship gaming consoles, overclocked liquid-cooled laptops, and complete pre-configured dream rigs.
+        </p>
+
+        <!-- Call to Actions -->
+        <div class="hero-cta-group">
+          <a href="#storefront" class="cyber-btn primary-btn">
+            <span class="btn-glitch"></span>
+            <span class="btn-text">EXPLORE GEAR STORE</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#setup-builder" class="cyber-btn secondary-btn">
+            <span class="btn-text">CUSTOM SETUP BUILDER</span>
+            <span class="live-dot"></span>
+          </a>
+        </div>
+
+        <!-- Live Drop Countdown -->
+        <div class="drop-countdown-box">
+          <div class="drop-label">
+            <span class="radar-dot"></span>
+            <span>NEXT LIMITED HARDWARE DROP:</span>
+          </div>
+          <div class="countdown-timer" id="countdown-timer">
+            <div class="time-unit"><span class="time-val" id="cd-hours">06</span><span class="time-label">HRS</span></div>
+            <span class="time-divider">:</span>
+            <div class="time-unit"><span class="time-val" id="cd-mins">42</span><span class="time-label">MIN</span></div>
+            <span class="time-divider">:</span>
+            <div class="time-unit"><span class="time-val" id="cd-secs">19</span><span class="time-label">SEC</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual 3D Showcase -->
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <!-- Main Hero Floating Rig -->
+          <div class="floating-rig-card glow-card">
+            <div class="card-badge">FLAGSHIP COMBO</div>
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="Ultra Gaming Rig Setup" class="hero-img">
+            <div class="card-overlay">
+              <div class="rig-specs">
+                <span class="spec-tag">RTX 4090 24GB</span>
+                <span class="spec-tag">i9-14900KS</span>
+                <span class="spec-tag">Custom Liquid Loop</span>
+              </div>
+              <div class="rig-info">
+                <h3>APEX TITAN ZERO RIG</h3>
+                <span class="rig-price">$3,899</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini floating cards -->
+          <div class="mini-floating-card top-left" id="hero-ps5-card">
+            <div class="mini-icon">🎮</div>
+            <div class="mini-details">
+              <h4>PS5 Pro Limited</h4>
+              <span>2TB SSD • 8K AI Upscale</span>
+            </div>
+            <span class="mini-price">$699</span>
+          </div>
+
+          <div class="mini-floating-card bottom-right" id="hero-laptop-card">
+            <div class="mini-icon">💻</div>
+            <div class="mini-details">
+              <h4>ROG SCAR 18"</h4>
+              <span>240Hz Mini-LED • i9</span>
+            </div>
+            <span class="mini-price">$3,499</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Features Ribbon -->
+    <div class="features-ribbon">
+      <div class="feature-item">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-info">
+          <h4>Zero Input Latency</h4>
+          <p>Esports-grade response & overclocked components</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-info">
+          <h4>3-Year Armor Warranty</h4>
+          <p>Instant hardware replacements with zero hassle</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">✈️</div>
+        <div class="feat-info">
+          <h4>Global Air Express</h4>
+          <p>Priority tracked shipping to 120+ countries</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">🎧</div>
+        <div class="feat-info">
+          <h4>24/7 Gamer Support</h4>
+          <p>Direct live chat with veteran hardware engineers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Category Jump Strip -->
+  <section class="category-jump-strip">
+    <div class="section-header center">
+      <span class="section-subtitle">ARSENAL CATEGORIES</span>
+      <h2 class="section-title">SELECT YOUR BATTLE WEAPON</h2>
+    </div>
+    <div class="category-grid">
+      <!-- Category 1: Consoles -->
+      <div class="category-card" data-category="consoles">
+        <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="cat-content">
+          <span class="cat-count">5 Models</span>
+          <h3>Gaming Consoles</h3>
+          <p>PS5 Pro, Xbox Series X, Switch OLED, Steam Deck & ROG Ally X</p>
+          <span class="cat-action">EXPLORE CONSOLES &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Category 2: Laptops -->
+      <div class="category-card" data-category="laptops">
+        <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="cat-content">
+          <span class="cat-count">6 Flagships</span>
+          <h3>Gaming Laptops</h3>
+          <p>ASUS ROG, Razer Blade, Alienware & Legion with RTX 4080/4090</p>
+          <span class="cat-action">EXPLORE LAPTOPS &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Category 3: Battlestations -->
+      <div class="category-card" data-category="setups">
+        <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="cat-content">
+          <span class="cat-count">4 Complete Rigs</span>
+          <h3>Pre-Built Setups</h3>
+          <p>Full-room turnkey setups with dual OLED monitors & RGB desks</p>
+          <span class="cat-action">EXPLORE SETUPS &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Category 4: Accessories -->
+      <div class="category-card" data-category="accessories">
+        <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1612287232230-e37452d3a3d2?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="cat-content">
+          <span class="cat-count">8+ Pro Items</span>
+          <h3>Pro Peripherals</h3>
+          <p>OLED 240Hz Monitors, Hall-Effect Keyboards & Wireless Audio</p>
+          <span class="cat-action">EXPLORE ACCESSORIES &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Storefront Section -->
+  <section class="storefront-section" id="storefront">
+    <div class="storefront-header">
+      <div>
+        <span class="section-subtitle">LIVE INVENTORY</span>
+        <h2 class="section-title">THE ARMORY STOREFRONT</h2>
+      </div>
+
+      <!-- View Controls -->
+      <div class="storefront-view-controls">
+        <span class="item-count-label" id="results-count-label">Showing 16 items</span>
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort By:</label>
+          <select id="sort-select" class="cyber-select">
+            <option value="featured">Featured / Best Sellers</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Customer Rating</option>
+            <option value="newest">Newest Release</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Categories Toolbar -->
+    <div class="storefront-toolbar">
+      <!-- Category Tabs -->
+      <div class="category-tabs" id="category-tabs">
+        <button class="tab-btn active" data-category="all">All Armory (<span class="tab-count" id="count-all">16</span>)</button>
+        <button class="tab-btn" data-category="consoles">Consoles (<span class="tab-count" id="count-consoles">5</span>)</button>
+        <button class="tab-btn" data-category="laptops">Gaming Laptops (<span class="tab-count" id="count-laptops">5</span>)</button>
+        <button class="tab-btn" data-category="setups">Custom Setups (<span class="tab-count" id="count-setups">3</span>)</button>
+        <button class="tab-btn" data-category="accessories">Peripherals & Displays (<span class="tab-count" id="count-accessories">3</span>)</button>
+      </div>
+
+      <!-- Quick Filter Bar -->
+      <div class="filter-controls-bar">
+        <!-- Price Range Filter -->
+        <div class="filter-pill price-filter">
+          <span>Max Price: <strong id="price-val">$4,500</strong></span>
+          <input type="range" id="price-range" min="100" max="4500" step="50" value="4500">
+        </div>
+
+        <!-- Brand Selector -->
+        <div class="filter-pill">
+          <label for="brand-filter">Brand:</label>
+          <select id="brand-filter" class="cyber-select-sm">
+            <option value="all">All Brands</option>
+            <option value="Sony">Sony PlayStation</option>
+            <option value="Microsoft">Microsoft Xbox</option>
+            <option value="Nintendo">Nintendo</option>
+            <option value="Valve">Valve Steam</option>
+            <option value="ASUS">ASUS ROG</option>
+            <option value="Razer">Razer</option>
+            <option value="Alienware">Alienware</option>
+            <option value="Lenovo">Lenovo Legion</option>
+            <option value="Nexus">Nexus Customs</option>
+          </select>
+        </div>
+
+        <!-- In Stock Only Checkbox -->
+        <label class="checkbox-filter">
+          <input type="checkbox" id="stock-only">
+          <span class="custom-chk"></span>
+          <span>In-Stock Only</span>
+        </label>
+
+        <!-- Reset Button -->
+        <button id="reset-filters" class="cyber-btn-text">Reset Filters</button>
+      </div>
+    </div>
+
+    <!-- Active Filters Badges -->
+    <div class="active-filters-row" id="active-filters-row"></div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-grid">
+      <!-- Dynamic Products Injected via app.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <div class="empty-icon">🔍</div>
+      <h3>NO GEAR MATCHES YOUR FILTER</h3>
+      <p>Try resetting the price slider, changing brand selection, or removing search keywords.</p>
+      <button class="cyber-btn primary-btn" id="empty-reset-btn">Reset All Filters</button>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Battlestation Configurator -->
+  <section class="setup-builder-section" id="setup-builder">
+    <div class="section-header center">
+      <span class="section-subtitle">INTERACTIVE STUDIO</span>
+      <h2 class="section-title">CUSTOM BATTLESTATION CONFIGURATOR</h2>
+      <p class="section-desc">Design and calculate your dream gaming room setup in real-time. Customize desk, dual OLED displays, powerhouse rig, RGB lighting ambiance, and pro audio.</p>
+    </div>
+
+    <div class="builder-container">
+      <!-- Live Visualizer Canvas & Render -->
+      <div class="builder-visualizer" id="builder-visualizer">
+        <div class="room-frame" id="room-frame" data-rgb="cyan">
+          <!-- Ambient Wall Glow -->
+          <div class="ambient-glow" id="ambient-glow"></div>
+
+          <!-- Monitor Display Area -->
+          <div class="desk-monitor-area" id="vis-monitors">
+            <div class="monitor-screen main-screen">
+              <div class="screen-content">
+                <span class="cyber-fps">FPS: 240</span>
+                <span class="screen-game">CYBERPUNK 2077 // ULTRA RAYTRACING</span>
+              </div>
+            </div>
+            <div class="monitor-screen second-screen" id="vis-second-monitor">
+              <div class="screen-content chat-stream">
+                <span class="chat-title">DISCORD STREAM</span>
+                <div class="chat-lines">
+                  <div>[System] 4K HDR 10-bit Active</div>
+                  <div>[Gamer1] Unreal setup! 🔥</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desk Surface -->
+          <div class="desk-surface" id="vis-desk">
+            <!-- PC Tower on Desk -->
+            <div class="desk-pc-tower" id="vis-pc">
+              <div class="pc-tempered-glass">
+                <div class="pc-gpu-glow"></div>
+                <div class="pc-fans">
+                  <span class="fan f1"></span>
+                  <span class="fan f2"></span>
+                  <span class="fan f3"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Peripherals on desk -->
+            <div class="desk-peripherals">
+              <div class="desk-mat">
+                <div class="mini-keyboard"></div>
+                <div class="mini-mouse"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gaming Chair -->
+          <div class="desk-chair" id="vis-chair">
+            <div class="chair-headrest"></div>
+            <div class="chair-backrest"></div>
+            <div class="chair-seat"></div>
+          </div>
+
+          <!-- Lighting mode label -->
+          <div class="visualizer-hud">
+            <span class="hud-tag">AURA: <strong id="hud-lighting-name">CYBERPUNK CYAN</strong></span>
+            <span class="hud-tag">EST. POWER: <strong id="hud-wattage">850W TITANIUM</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configurator Options Panel -->
+      <div class="builder-controls">
+        <div class="builder-step-header">
+          <span class="step-num">01</span>
+          <h3>DESK FOUNDATION</h3>
+        </div>
+        <div class="options-grid" data-group="desk">
+          <button class="option-btn active" data-id="desk-motor" data-price="799" data-name="Carbon Pro Dual-Motor Sit/Stand (72 Inch)">
+            <span class="opt-name">Carbon Pro Sit/Stand</span>
+            <span class="opt-desc">Dual Motor • Magnetic Cable Tray • 72"</span>
+            <span class="opt-price">+$799</span>
+          </button>
+          <button class="option-btn" data-id="desk-corner" data-price="949" data-name="Apex Neo L-Shaped Battlestation Desk">
+            <span class="opt-name">Apex Neo L-Desk</span>
+            <span class="opt-desc">Corner Modular • Tempered RGB Glass</span>
+            <span class="opt-price">+$949</span>
+          </button>
+          <button class="option-btn" data-id="desk-stealth" data-price="549" data-name="Stealth Matte Oak Minimalist Desk">
+            <span class="opt-name">Stealth Matte Solid Wood</span>
+            <span class="opt-desc">Heavy Oak • Acoustic Inset • 60"</span>
+            <span class="opt-price">+$549</span>
+          </button>
+        </div>
+
+        <div class="builder-step-header">
+          <span class="step-num">02</span>
+          <h3>DISPLAY ARRAY</h3>
+        </div>
+        <div class="options-grid" data-group="display">
+          <button class="option-btn active" data-id="disp-dual-oled" data-price="1799" data-name="Dual 32-inch 4K 240Hz QD-OLED (0.03ms)">
+            <span class="opt-name">Dual 32" QD-OLED 240Hz</span>
+            <span class="opt-desc">4K Ultra HD • 0.03ms GtG • G-Sync</span>
+            <span class="opt-price">+$1,799</span>
+          </button>
+          <button class="option-btn" data-id="disp-ultrawide" data-price="1499" data-name="49-inch Curved Super-Ultrawide 5120x1440 240Hz">
+            <span class="opt-name">49" Super Ultrawide</span>
+            <span class="opt-desc">1000R Curve • 5120x1440 Dual QHD</span>
+            <span class="opt-price">+$1,499</span>
+          </button>
+          <button class="option-btn" data-id="disp-triple" data-price="1299" data-name="Triple 27-inch Fast-IPS 360Hz Esports Array">
+            <span class="opt-name">Triple 27" Fast-IPS 360Hz</span>
+            <span class="opt-desc">Zero Bezel Mount • Pro Esports Spec</span>
+            <span class="opt-price">+$1,299</span>
+          </button>
+        </div>
+
+        <div class="builder-step-header">
+          <span class="step-num">03</span>
+          <h3>CORE RIG PERFORMANCE</h3>
+        </div>
+        <div class="options-grid" data-group="rig">
+          <button class="option-btn active" data-id="rig-apex" data-price="3899" data-name="Nexus Apex Titan (RTX 4090 24GB + i9-14900KS + 64GB DDR5)">
+            <span class="opt-name">Apex Titan Extreme</span>
+            <span class="opt-desc">RTX 4090 • i9-14900KS • 64GB DDR5 • 4TB Gen5</span>
+            <span class="opt-price">+$3,899</span>
+          </button>
+          <button class="option-btn" data-id="rig-phantom" data-price="2799" data-name="Nexus Phantom Pro (RTX 4080 Super + Ryzen 7 7800X3D + 32GB DDR5)">
+            <span class="opt-name">Phantom Pro 3D</span>
+            <span class="opt-desc">RTX 4080 Super • 7800X3D • 32GB DDR5 • 2TB Gen4</span>
+            <span class="opt-price">+$2,799</span>
+          </button>
+          <button class="option-btn" data-id="rig-stealth" data-price="1999" data-name="Nexus Ghost Stealth (RTX 4070 Ti Super + i7-14700K + 32GB)">
+            <span class="opt-name">Ghost Stealth Compact</span>
+            <span class="opt-desc">RTX 4070 Ti Super • i7-14700K • Zero-Noise Fans</span>
+            <span class="opt-price">+$1,999</span>
+          </button>
+        </div>
+
+        <div class="builder-step-header">
+          <span class="step-num">04</span>
+          <h3>RGB AMBIENT AURA</h3>
+        </div>
+        <div class="options-grid" data-group="lighting">
+          <button class="option-btn active" data-id="light-cyan" data-color="cyan" data-price="199" data-name="Cyberpunk Cyan & Deep Indigo Hex Glow">
+            <span class="opt-name">Cyber Cyan / Indigo</span>
+            <span class="opt-desc">Wall Hex Panels + Underglow</span>
+            <span class="opt-price">+$199</span>
+          </button>
+          <button class="option-btn" data-id="light-purple" data-color="purple" data-price="199" data-name="Neon Synthwave Magenta & Purple Aura">
+            <span class="opt-name">Neon Synthwave Purple</span>
+            <span class="opt-desc">Dynamic Screen Mirroring</span>
+            <span class="opt-price">+$199</span>
+          </button>
+          <button class="option-btn" data-id="light-green" data-color="green" data-price="199" data-name="Toxic Alien Bio-Green Reactive Sync">
+            <span class="opt-name">Toxic Bio-Green</span>
+            <span class="opt-desc">Sound Reactive Music Sync</span>
+            <span class="opt-price">+$199</span>
+          </button>
+        </div>
+
+        <div class="builder-step-header">
+          <span class="step-num">05</span>
+          <h3>CHAIR & PERIPHERALS</h3>
+        </div>
+        <div class="options-grid" data-group="chair">
+          <button class="option-btn active" data-id="chair-titan" data-price="599" data-name="Titan Magnetic Ergonomic Leather Gaming Chair">
+            <span class="opt-name">Titan Evo Magnetic Pro</span>
+            <span class="opt-desc">4D Armrests • Magnetic Memory Foam</span>
+            <span class="opt-price">+$599</span>
+          </button>
+          <button class="option-btn" data-id="chair-mesh" data-price="499" data-name="AeroMesh Breathable Pro Esports Chair">
+            <span class="opt-name">AeroMesh Ergonomic</span>
+            <span class="opt-desc">Self-Adaptive Lumbar • Zero Sweat</span>
+            <span class="opt-price">+$499</span>
+          </button>
+        </div>
+
+        <!-- Live Price & Build Summary Bar -->
+        <div class="builder-summary-card">
+          <div class="summary-breakdown">
+            <span class="summary-label">TOTAL CONFIGURED BATTLESTATION:</span>
+            <span class="summary-total-price" id="builder-total-price">$7,295</span>
+          </div>
+          <div class="summary-actions">
+            <button class="cyber-btn primary-btn full-width" id="builder-add-to-cart">
+              <span>ADD COMPLETE SETUP TO CART</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-Side Gear Comparison Section -->
+  <section class="comparison-section" id="comparison">
+    <div class="section-header center">
+      <span class="section-subtitle">DIRECT BENCHMARKS</span>
+      <h2 class="section-title">SIDE-BY-SIDE SPEC COMPARISON</h2>
+      <p class="section-desc">Analyze hardware architecture, FPS performance in AAA titles, ray tracing power, and thermal efficiency side-by-side.</p>
+    </div>
+
+    <!-- Comparison Selector Controls -->
+    <div class="comparison-controls-row">
+      <div class="comp-slot-selector">
+        <label for="comp-select-1">Slot 1:</label>
+        <select id="comp-select-1" class="cyber-select"></select>
+      </div>
+      <div class="comp-vs-badge">VS</div>
+      <div class="comp-slot-selector">
+        <label for="comp-select-2">Slot 2:</label>
+        <select id="comp-select-2" class="cyber-select"></select>
+      </div>
+      <div class="comp-vs-badge">VS</div>
+      <div class="comp-slot-selector">
+        <label for="comp-select-3">Slot 3 (Optional):</label>
+        <select id="comp-select-3" class="cyber-select"></select>
+      </div>
+    </div>
+
+    <!-- Dynamic Comparison Table Container -->
+    <div class="comparison-table-wrapper" id="comparison-table-wrapper">
+      <!-- Dynamic Table generated by app.js -->
+    </div>
+  </section>
+
+  <!-- Community Battlestation Gallery (Shop The Look) -->
+  <section class="community-section" id="community">
+    <div class="section-header center">
+      <span class="section-subtitle">GAMER SPOTLIGHT</span>
+      <h2 class="section-title">FEATURED BATTLESTATION SHOWCASES</h2>
+      <p class="section-desc">Click the glowing pins on real community setups to inspect gear and add individual components directly to your cart.</p>
+    </div>
+
+    <div class="community-grid">
+      <!-- Showcase 1: Neon Cyberpunk Streamer -->
+      <div class="showcase-card">
+        <div class="showcase-img-container">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Cyberpunk Streamer Setup" class="showcase-img">
+          
+          <!-- Hotspot Pin 1 -->
+          <div class="hotspot-pin" style="top: 25%; left: 45%;" data-product-id="laptop-scar18">
+            <span class="pin-pulse"></span>
+            <div class="pin-popover">
+              <h5>ROG Strix SCAR 18</h5>
+              <span>RTX 4090 • 240Hz</span>
+              <strong>$3,499</strong>
+            </div>
+          </div>
+
+          <!-- Hotspot Pin 2 -->
+          <div class="hotspot-pin" style="top: 60%; left: 75%;" data-product-id="acc-headset">
+            <span class="pin-pulse"></span>
+            <div class="pin-popover">
+              <h5>SteelSeries Arctis Nova Pro</h5>
+              <span>Active Noise Canceling</span>
+              <strong>$349</strong>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-meta">
+          <div class="creator-info">
+            <div class="avatar-ring">⚡</div>
+            <div>
+              <h4>"Neo-Tokyo Matrix Station"</h4>
+              <span class="author">Built by @ViperApex • Twitch Partner</span>
+            </div>
+          </div>
+          <button class="cyber-btn-outline" onclick="openQuickView('setup-neotokyo')">Inspect Full Build</button>
+        </div>
+      </div>
+
+      <!-- Showcase 2: Minimalist Dark Stealth -->
+      <div class="showcase-card">
+        <div class="showcase-img-container">
+          <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=80" alt="Stealth Dark Matte Setup" class="showcase-img">
+          
+          <!-- Hotspot Pin 1 -->
+          <div class="hotspot-pin" style="top: 40%; left: 50%;" data-product-id="acc-oled-mon">
+            <span class="pin-pulse"></span>
+            <div class="pin-popover">
+              <h5>ASUS ROG Swift OLED 32"</h5>
+              <span>4K 240Hz 0.03ms</span>
+              <strong>$1,299</strong>
+            </div>
+          </div>
+
+          <!-- Hotspot Pin 2 -->
+          <div class="hotspot-pin" style="top: 70%; left: 30%;" data-product-id="acc-keyboard">
+            <span class="pin-pulse"></span>
+            <div class="pin-popover">
+              <h5>Wooting 60HE+ Rapid Trigger</h5>
+              <span>Analog Hall Effect</span>
+              <strong>$199</strong>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-meta">
+          <div class="creator-info">
+            <div class="avatar-ring">🛡️</div>
+            <div>
+              <h4>"Obsidian Zero Distraction"</h4>
+              <span class="author">Built by @KuroGamer • Software Dev</span>
+            </div>
+          </div>
+          <button class="cyber-btn-outline" onclick="openQuickView('setup-stealth')">Inspect Full Build</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gamer Loyalty Level Perks (Gamified XP Simulation) -->
+  <section class="loyalty-bar-section">
+    <div class="loyalty-container">
+      <div class="loyalty-badge">
+        <div class="level-circle">LVL <span>3</span></div>
+        <div class="level-info">
+          <h4>NEXUS ELITE GAMER PASS</h4>
+          <p>You have earned <strong>1,450 XP</strong>. Unlock <strong>Priority RMA & Exclusive Drops</strong> at 2,000 XP.</p>
+        </div>
+      </div>
+      <div class="xp-bar-wrapper">
+        <div class="xp-progress" style="width: 72.5%;">
+          <span class="xp-glint"></span>
+        </div>
+        <div class="xp-milestones">
+          <span>Level 1: Novice (0 XP)</span>
+          <span>Level 2: Veteran (1,000 XP)</span>
+          <span class="active-mile">Level 3: Elite (2,000 XP)</span>
+          <span>Level 4: Apex (5,000 XP)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="section-header center">
+      <span class="section-subtitle">KNOWLEDGE BASE</span>
+      <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+    </div>
+    <div class="faq-accordion" id="faq-accordion">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Are consoles and gaming laptops 100% factory original and sealed?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! Every console (PS5 Pro, Xbox Series X, Switch OLED, Steam Deck) and laptop (ROG, Razer, Alienware) is brand-new, factory-sealed in its original packaging with direct manufacturer warranties, plus our complimentary 3-Year Nexus Armor Replacement Coverage.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Can I customize the components in Pre-Built Battlestations?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely. You can use our real-time <a href="#setup-builder">3D Setup Configurator</a> to select customized GPU/CPU tiers, RAM, storage, desk configurations, monitor mounts, and ambient RGB styles.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How fast is global delivery and what carrier is used?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>All high-value orders are shipped via DHL Express / FedEx Priority Air with reinforced foam flight packaging, full-value loss insurance, and signature requirement upon delivery. Delivery typically takes 2-4 business days worldwide.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>What promo discount codes can I test on this store?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>You can use promo code <strong class="code-highlight">CYBER15</strong> for 15% off your entire cart order, or promo code <strong class="code-highlight">PROGAMER25</strong> for 25% off high-end rigs!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <div class="logo-icon sm">
+            <svg viewBox="0 0 40 40" class="neon-svg">
+              <polygon points="20,2 38,12 38,28 20,38 2,28 2,12" class="hex-outer" />
+              <polygon points="20,8 32,15 32,25 20,32 8,25 8,15" class="hex-inner" />
+            </svg>
+          </div>
+          <span class="brand-title">NEXUS CYBERGEAR</span>
+        </div>
+        <p>The ultimate high-performance hub for next-gen console players, competitive esports athletes, and PC hardware enthusiasts.</p>
+        <div class="server-status">
+          <span class="status-indicator"></span>
+          <span>Tokyo & Frankfurt Datacenters: <strong>14ms Ping (Online)</strong></span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>ARMORY HUBS</h4>
+        <ul>
+          <li><a href="#storefront" data-category="consoles">Next-Gen Consoles</a></li>
+          <li><a href="#storefront" data-category="laptops">RTX 4090 Gaming Laptops</a></li>
+          <li><a href="#setup-builder">3D Battlestation Builder</a></li>
+          <li><a href="#storefront" data-category="accessories">QD-OLED 240Hz Displays</a></li>
+          <li><a href="#comparison">Hardware Benchmarks</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRO SUPPORT</h4>
+        <ul>
+          <li><a href="#faq-accordion">3-Year Armor Warranty</a></li>
+          <li><a href="#faq-accordion">Global Air Express Shipping</a></li>
+          <li><a href="#faq-accordion">30-Day Zero-Risk Return</a></li>
+          <li><a href="#faq-accordion">Custom Rig Benchmarking</a></li>
+          <li><a href="#faq-accordion">Driver & Firmware Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col newsletter-col">
+        <h4>NEO-DROPS NEWSLETTER</h4>
+        <p>Subscribe for secret flash discounts, RTX 50-series drops, and private LAN tournament invitations.</p>
+        <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); handleNewsletterSubmit();">
+          <input type="email" id="news-email" placeholder="Enter your gamer email..." required>
+          <button type="submit" class="cyber-btn primary-btn">JOIN ARMORY</button>
+        </form>
+        <div class="newsletter-success" id="news-success" style="display: none;">
+          ✓ Welcome to the Inner Circle! 500 Gamer XP Added.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 NEXUS CYBERGEAR INC. All Rights Reserved. Engineered for Ultra High-Performance.</p>
+      <div class="legal-links">
+        <a href="#">Privacy Protocol</a>
+        <a href="#">Terms of Engagement</a>
+        <a href="#">Anti-Cheat & Warranty Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+  <aside class="slide-drawer" id="cart-drawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <h3>BATTLE CART (<span id="cart-item-count">0</span>)</h3>
+      </div>
+      <button class="close-drawer-btn" id="close-cart-btn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-bar-box">
+      <div class="shipping-msg" id="shipping-msg">Add $150.00 more for Free Worldwide Air Shipping</div>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shipping-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Item List -->
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Dynamic cart items rendered by app.js -->
+    </div>
+
+    <!-- Cart Footer & Promo Box -->
+    <div class="drawer-footer" id="cart-footer">
+      <div class="promo-box">
+        <input type="text" id="promo-code-input" placeholder="Promo code (e.g. CYBER15)">
+        <button id="apply-promo-btn" class="cyber-btn-outline">APPLY</button>
+      </div>
+      <div class="promo-status-msg" id="promo-status-msg"></div>
+
+      <div class="cost-summary">
+        <div class="cost-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cost-row discount-row" id="cart-discount-row" style="display: none;">
+          <span>Promo Discount (<span id="promo-discount-pct">0%</span>):</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="cost-row">
+          <span>Global Express Air:</span>
+          <span id="cart-shipping">Calculated at Checkout</span>
+        </div>
+        <div class="cost-row total-row">
+          <span>Estimated Total:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <button class="cyber-btn primary-btn full-width checkout-btn" id="open-checkout-btn">
+        <span>PROCEED TO SECURE CHECKOUT</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <div class="drawer-overlay" id="wishlist-drawer-overlay"></div>
+  <aside class="slide-drawer" id="wishlist-drawer" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <h3>SAVED ARSENAL (<span id="wishlist-items-count">0</span>)</h3>
+      </div>
+      <button class="close-drawer-btn" id="close-wishlist-btn" aria-label="Close Wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container">
+      <!-- Dynamic wishlist rendered by app.js -->
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="quick-view-modal">
+    <div class="modal-container large-modal">
+      <button class="modal-close-btn" id="close-quickview-btn" aria-label="Close Modal">&times;</button>
+      <div class="modal-content" id="quickview-modal-content">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout & Receipt Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="close-checkout-btn" aria-label="Close Modal">&times;</button>
+      
+      <!-- Checkout Form Phase -->
+      <div id="checkout-form-phase">
+        <div class="modal-header">
+          <span class="neon-badge">ENCRYPTED 256-BIT</span>
+          <h2 class="modal-title">NEXUS SECURE CHECKOUT</h2>
+        </div>
+        <form class="checkout-form" id="checkout-form" onsubmit="event.preventDefault(); processCheckout();">
+          <div class="form-section">
+            <h4>1. GAMER DISPATCH ADDRESS</h4>
+            <div class="form-row">
+              <input type="text" placeholder="Full Name" required value="Alex Mercer">
+              <input type="email" placeholder="Gamer Email" required value="alex.mercer@cybernet.io">
+            </div>
+            <div class="form-row">
+              <input type="text" placeholder="Shipping Address" required value="742 Neo Tokyo Blvd, Suite 404">
+              <input type="text" placeholder="City & Postal Code" required value="Neo Shibuya 150-0002">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>2. PAYMENT METHOD</h4>
+            <div class="payment-methods-grid">
+              <label class="payment-card active">
+                <input type="radio" name="pay-method" checked>
+                <span>⚡ Cyber Instant Card</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="pay-method">
+                <span>₿ Crypto (BTC/ETH/USDC)</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="pay-method">
+                <span>🛡️ Apple / Google Pay</span>
+              </label>
+            </div>
+            <div class="form-row">
+              <input type="text" placeholder="Card Number" value="4532 •••• •••• 8892">
+              <input type="text" placeholder="MM/YY & CVV" value="12/28 - 994">
+            </div>
+          </div>
+
+          <div class="checkout-order-summary">
+            <div class="cost-row total-row">
+              <span>Final Order Amount:</span>
+              <span id="checkout-final-total">$0.00</span>
+            </div>
+          </div>
+
+          <button type="submit" class="cyber-btn primary-btn full-width pay-btn" id="pay-submit-btn">
+            <span class="btn-lock">🔒</span>
+            <span id="pay-btn-text">AUTHORIZE & DISPATCH GEAR</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Checkout Confirmation Receipt Phase -->
+      <div id="checkout-receipt-phase" style="display: none;">
+        <div class="receipt-card">
+          <div class="receipt-header">
+            <div class="receipt-stamp">VERIFIED & DISPATCHED</div>
+            <h3>ORDER CONFIRMED</h3>
+            <p>Order ID: <strong id="receipt-order-id">#NX-99824</strong></p>
+          </div>
+          <div class="receipt-body">
+            <div class="receipt-dispatch-info">
+              <div><strong>Carrier:</strong> DHL Express Air (Flight 804)</div>
+              <div><strong>Estimated Arrival:</strong> 2 Business Days</div>
+              <div><strong>Tracking Number:</strong> <code>NX-AIR-8829-JP</code></div>
+            </div>
+            <div class="receipt-items-list" id="receipt-items-list"></div>
+            <div class="receipt-total-row">
+              <span>Total Paid:</span>
+              <strong id="receipt-total-paid">$0.00</strong>
+            </div>
+          </div>
+          <button class="cyber-btn primary-btn full-width" onclick="closeCheckoutModal(); clearCart();">
+            RETURN TO ARMORY
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Script logic -->
+  <script src="app.js"></script>
+</body>
+</html>
